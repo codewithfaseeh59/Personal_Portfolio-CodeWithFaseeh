@@ -33,3 +33,50 @@ export function initMotion(): () => void {
 
   return () => media.revert();
 }
+
+/**
+ * Scroll-driven hero intro: the content lifts and fades while the glow grows and
+ * the horizon line opens up. Expects `data-hero-*` elements inside `root`.
+ */
+export function animateHeroScroll(root: HTMLElement): () => void {
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia(root);
+
+  media.add(MOTION_ALLOWED, () => {
+    gsap
+      .timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: root, start: 0, end: 'bottom top', scrub: true },
+      })
+      .to('[data-hero-content]', { yPercent: -16, opacity: 0.1 }, 0)
+      .to('[data-hero-glow]', { scale: 1.35, yPercent: 18 }, 0)
+      .to('[data-hero-cue]', { opacity: 0, duration: 0.1 }, 0)
+      .fromTo('[data-hero-line]', { scaleX: 0.25 }, { scaleX: 1 }, 0);
+  });
+
+  return () => media.revert();
+}
+
+/**
+ * Fades content up once, the first time it scrolls into view. Elements marked
+ * `data-reveal` inside `root` follow one another; without any, `root` moves.
+ */
+export function animateReveal(root: HTMLElement): () => void {
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia();
+
+  media.add(MOTION_ALLOWED, () => {
+    const items = root.querySelectorAll('[data-reveal]');
+
+    gsap.from(items.length > 0 ? items : root, {
+      y: 24,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: root, start: 'top 80%', once: true },
+    });
+  });
+
+  return () => media.revert();
+}

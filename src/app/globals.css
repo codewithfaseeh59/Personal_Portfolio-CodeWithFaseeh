@@ -6,7 +6,7 @@
 
 html {
   color-scheme: dark;
-  scroll-padding-top: 6.75rem;
+  scroll-padding-top: 7.4375rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -63,6 +63,12 @@ a {
   padding-right: 1.25rem;
 }
 
+/* Shared vertical rhythm and divider for page sections. */
+.section {
+  border-top: 1px solid #1c1c20;
+  padding: 5rem 0;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
@@ -88,6 +94,10 @@ a {
   .container {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
+  }
+
+  .section {
+    padding: 8rem 0;
   }
 }
 
