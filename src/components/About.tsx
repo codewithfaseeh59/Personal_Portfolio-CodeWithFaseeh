@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { aboutFacts } from '@/data/about';
+import { sectionLabel } from '@/lib/sections';
 import { Animate } from './Animate';
 import { SectionHeading } from './SectionHeading';
 import styles from './About.module.css';
@@ -20,7 +21,7 @@ export function About() {
           </div>
           <div className={styles.body}>
             <div data-reveal>
-              <SectionHeading section="about" title="About me" />
+              <SectionHeading id="about" label={sectionLabel('about')} title="About me" />
             </div>
             <div className={styles.text} data-reveal>
               <p>
