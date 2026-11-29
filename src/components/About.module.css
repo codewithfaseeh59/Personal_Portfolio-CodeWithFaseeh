@@ -1,0 +1,93 @@
+/* Phones and tablets: one column with the portrait centred on top. */
+.layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.portrait {
+  justify-self: center;
+  width: 11rem;
+  overflow: hidden;
+  border: 1px solid rgb(240 160 75 / 55%);
+  border-radius: 1.25rem;
+  box-shadow: 0 0 3rem rgb(240 160 75 / 18%);
+}
+
+.portrait img {
+  width: 100%;
+}
+
+.body {
+  justify-self: center;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.text {
+  max-width: 34rem;
+  color: #bdb9b1;
+}
+
+.text p {
+  margin: 0 0 1rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  max-width: 36rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #26262a;
+  border-radius: 999px;
+  background: #121214;
+  font-size: 0.8125rem;
+}
+
+.fact::before {
+  content: '';
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: #f0a04b;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    gap: 3rem;
+  }
+
+  .portrait {
+    width: 16rem;
+  }
+}
+
+/* Desktop: text on the left, portrait on the right. */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-areas: 'body portrait';
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: center;
+    gap: 6rem;
+  }
+
+  .body {
+    grid-area: body;
+    max-width: none;
+  }
+
+  .portrait {
+    grid-area: portrait;
+    width: 100%;
+  }
+}

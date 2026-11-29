@@ -22,7 +22,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <ButtonLink className={styles.cv} href={site.cvPath} download>
+        <ButtonLink variant="outline" className={styles.cv} href={site.cvPath} download>
           Download CV
         </ButtonLink>
       </div>

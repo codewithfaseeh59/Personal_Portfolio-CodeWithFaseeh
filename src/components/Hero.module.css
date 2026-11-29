@@ -1,0 +1,222 @@
+/* The subtracted values are the header heights. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 7.4375rem);
+  padding: 3rem 0 6.5rem;
+  overflow: hidden;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgb(240 160 75 / 12%), rgb(240 160 75 / 0%) 70%),
+    radial-gradient(80% 45% at 50% 110%, rgb(240 160 75 / 10%), rgb(240 160 75 / 0%) 70%);
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #f0a04b, rgb(240 160 75 / 0%));
+  transform-origin: left;
+}
+
+.content {
+  position: relative;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  color: #f0a04b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.name::before {
+  content: '';
+  flex: none;
+  width: 2rem;
+  height: 1px;
+  background: #f0a04b;
+}
+
+.headline {
+  position: relative;
+}
+
+/* Soft light behind the headline. Clipped by the hero, so it never scrolls. */
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  width: max(34rem, 70%);
+  aspect-ratio: 3 / 2;
+  background: radial-gradient(
+    closest-side,
+    rgb(240 160 75 / 26%),
+    rgb(240 160 75 / 8%) 55%,
+    rgb(240 160 75 / 0%)
+  );
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.title {
+  position: relative;
+  max-width: 13.5em;
+  margin-bottom: 1.5rem;
+  /* The svh limit keeps the buttons on screen on short displays. */
+  font-size: clamp(2rem, min(10vw, 10.5svh), 5.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.highlight {
+  color: #f0a04b;
+  white-space: nowrap;
+}
+
+.subline {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: #bdb9b1;
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cueLabel {
+  color: #a8a49c;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.cueTrack {
+  position: relative;
+  width: 1px;
+  height: 2.5rem;
+  overflow: hidden;
+  background: #2e2e33;
+}
+
+.cueTrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(240 160 75 / 0%), #f0a04b);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .name {
+    font-size: 0.8125rem;
+  }
+
+  .title {
+    font-size: clamp(2rem, min(8.4vw, 10.5svh), 5.75rem);
+  }
+}
+
+/* Very short screens: give the room to the text and buttons. */
+@media (max-height: 660px) {
+  .hero {
+    padding: 2rem 0;
+  }
+
+  .cue {
+    display: none;
+  }
+}
+
+/*
+ * Entrance. CSS, so it starts with the first paint and does not wait for
+ * JavaScript. The headline only moves, which keeps it visible from the start.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .name,
+  .subline,
+  .actions,
+  .cueLabel,
+  .cueTrack {
+    animation: fade-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .subline {
+    animation-delay: 0.15s;
+  }
+
+  .actions {
+    animation-delay: 0.3s;
+  }
+
+  .cueLabel,
+  .cueTrack {
+    animation-delay: 0.6s;
+  }
+
+  /* Stops after a few passes, so nothing keeps moving on its own. */
+  .cueTrack::after {
+    animation: cue 1.4s ease-in-out 1s 3;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes cue {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}

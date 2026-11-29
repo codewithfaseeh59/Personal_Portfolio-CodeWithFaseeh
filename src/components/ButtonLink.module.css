@@ -2,18 +2,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: #f0a04b;
-  color: #0b0b0c;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.button:hover {
-  background: #ffb866;
+.solid {
+  background: #f0a04b;
+  color: #0b0b0c;
+}
+
+.solid:hover {
+  box-shadow: 0 0 2rem rgb(240 160 75 / 35%);
+  filter: brightness(1.08);
+}
+
+.outline {
+  border-color: rgb(240 160 75 / 45%);
+  color: #f2efe9;
+}
+
+.outline:hover {
+  border-color: #f0a04b;
 }
