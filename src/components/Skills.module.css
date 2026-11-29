@@ -1,0 +1,19 @@
+.groups {
+  display: grid;
+  gap: 2rem;
+}
+
+.group {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(240 160 75 / 45%);
+}
+
+.title {
+  font-size: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

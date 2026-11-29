@@ -1,4 +1,4 @@
-export type ProjectBadge = 'Template demo' | 'Concept project';
+export type ProjectBadge = 'Template demo' | 'Concept project' | 'Clone';
 
 export interface Project {
   /** Unique, URL-safe id. */
@@ -17,5 +17,22 @@ export interface Project {
   };
   liveUrl: string;
   repoUrl: string;
+  badge?: ProjectBadge;
+}
+
+/** A compact entry in Experiments. */
+export interface Experiment {
+  title: string;
+  /** One sentence. */
+  description: string;
+  url: string;
+}
+
+/** A compact entry in More projects. */
+export interface MoreProject {
+  title: string;
+  /** Verified against the project's repository and live site. */
+  tags: readonly string[];
+  url: string;
   badge?: ProjectBadge;
 }

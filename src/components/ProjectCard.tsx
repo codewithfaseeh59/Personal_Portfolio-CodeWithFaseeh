@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { externalLinkProps } from '@/lib/links';
 import type { Project } from '@/types/project';
+import { Badge } from './Badge';
 import { ButtonLink } from './ButtonLink';
 import { TagList } from './TagList';
 import styles from './ProjectCard.module.css';
@@ -26,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 id={titleId} className={styles.title}>
             {title}
           </h3>
-          {badge && <p className={styles.badge}>{badge}</p>}
+          {badge && <Badge label={badge} />}
         </div>
         <p className={styles.description}>{description}</p>
         <TagList tags={tags} />

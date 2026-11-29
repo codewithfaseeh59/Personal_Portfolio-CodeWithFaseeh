@@ -1,0 +1,79 @@
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid #26262a;
+  border-radius: 1rem;
+  background: #121214;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tile:hover,
+.tile:focus-within {
+  border-color: rgb(240 160 75 / 55%);
+  box-shadow: 0 0 2rem rgb(240 160 75 / 12%);
+}
+
+.heading {
+  display: flex;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.link {
+  /* Keeps the rest of the tile on screen when keyboard focus scrolls to it. */
+  scroll-margin-bottom: 8rem;
+  text-decoration: none;
+}
+
+/* Stretches the link over the whole tile. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* The focus ring goes around the tile, matching the clickable area. */
+.link:focus-visible {
+  outline: none;
+}
+
+.tile:has(.link:focus-visible) {
+  outline: 2px solid #f0a04b;
+  outline-offset: 3px;
+}
+
+.arrow {
+  color: #f0a04b;
+  line-height: 1.35;
+}
+
+.description {
+  margin: 0;
+  color: #bdb9b1;
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .tile:hover .arrow,
+  .tile:focus-within .arrow {
+    transform: translate(0.1875rem, -0.1875rem);
+  }
+}

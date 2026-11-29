@@ -19,7 +19,19 @@ export function Animate({ effect, className, children }: AnimateProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (ref.current) return effects[effect](ref.current);
+    const element = ref.current;
+    if (!element) return;
+
+    // One task per effect, so setting them all up never blocks the page for long.
+    let cleanUp: (() => void) | undefined;
+    const timer = setTimeout(() => {
+      cleanUp = effects[effect](element);
+    });
+
+    return () => {
+      clearTimeout(timer);
+      cleanUp?.();
+    };
   }, [effect]);
 
   return (
