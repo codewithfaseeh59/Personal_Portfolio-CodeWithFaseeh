@@ -1,0 +1,13 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.status {
+  margin: 0;
+  color: #f0a04b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

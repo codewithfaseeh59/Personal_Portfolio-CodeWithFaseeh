@@ -15,7 +15,9 @@ const poppins = Poppins({
   display: 'swap',
 });
 
+// Pages set their own metadata; these are the defaults, for example on 404.
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
 };

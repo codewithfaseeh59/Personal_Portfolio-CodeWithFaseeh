@@ -1,3 +1,4 @@
+import { routes } from '@/data/site';
 import type { Project } from '@/types/project';
 
 /** Shown as large cards in Featured work, in this order. */
@@ -16,6 +17,7 @@ export const featuredProjects: readonly Project[] = [
     },
     liveUrl: 'https://scrollstudio-editor.vercel.app/',
     repoUrl: 'https://github.com/codewithfaseeh59/scroll-animation-studio',
+    caseStudyPath: routes.scrollStudio,
   },
   {
     slug: 'cinematic-next-starter',
