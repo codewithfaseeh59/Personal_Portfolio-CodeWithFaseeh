@@ -1,13 +1,15 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { externalLinkProps } from '@/lib/links';
 import type { Project } from '@/types/project';
 import { Badge } from './Badge';
-import { ButtonLink } from './ButtonLink';
+import { ButtonLink, buttonClass } from './ButtonLink';
 import { TagList } from './TagList';
 import styles from './ProjectCard.module.css';
 
 export function ProjectCard({ project }: { project: Project }) {
   const { slug, title, description, tags, image, liveUrl, repoUrl, badge } = project;
+  const { caseStudyPath } = project;
   const titleId = `project-${slug}`;
 
   return (
@@ -43,6 +45,12 @@ export function ProjectCard({ project }: { project: Project }) {
               repository of {title} (opens in a new tab)
             </span>
           </ButtonLink>
+          {caseStudyPath && (
+            <Link className={buttonClass('outline')} href={caseStudyPath}>
+              Case study
+              <span className="visually-hidden"> of {title}</span>
+            </Link>
+          )}
         </div>
       </div>
     </article>

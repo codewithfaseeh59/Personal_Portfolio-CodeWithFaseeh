@@ -18,6 +18,8 @@ export interface Project {
   liveUrl: string;
   repoUrl: string;
   badge?: ProjectBadge;
+  /** Path of the page about this project, from `routes`. */
+  caseStudyPath?: string;
 }
 
 /** A compact entry in Experiments. */

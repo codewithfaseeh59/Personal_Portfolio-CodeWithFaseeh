@@ -6,7 +6,9 @@
   padding: 0 1.5rem;
   border: 1px solid transparent;
   border-radius: 999px;
+  font-family: inherit;
   font-size: 0.875rem;
+  cursor: pointer;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -27,6 +29,7 @@
 }
 
 .outline {
+  background: transparent;
   border-color: rgb(240 160 75 / 45%);
   color: #f2efe9;
 }
