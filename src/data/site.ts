@@ -1,8 +1,3 @@
-export interface NavLink {
-  id: string;
-  label: string;
-}
-
 export const site = {
   name: 'Amir Faseeh Ur Rahman Khan',
   shortName: 'Faseeh Khan',
@@ -12,10 +7,15 @@ export const site = {
   cvPath: '/Amir_Faseeh_Ur_Rahman_Khan_CV.pdf',
 } as const;
 
-/** Each id matches a section on the home page. */
-export const navLinks: readonly NavLink[] = [
+/**
+ * Each id matches a section on the home page, listed in page order. The order
+ * also numbers the section labels.
+ */
+export const navLinks = [
   { id: 'work', label: 'Work' },
   { id: 'experiments', label: 'Experiments' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
-];
+] as const;
+
+export type SectionId = (typeof navLinks)[number]['id'];

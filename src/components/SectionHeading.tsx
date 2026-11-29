@@ -1,17 +1,18 @@
+import type { SectionId } from '@/data/site';
+import { sectionLabel } from '@/lib/sections';
 import styles from './SectionHeading.module.css';
 
 interface SectionHeadingProps {
-  /** Id of the heading, for the section's `aria-labelledby`. */
-  id: string;
-  label: string;
+  section: SectionId;
   title: string;
 }
 
-export function SectionHeading({ id, label, title }: SectionHeadingProps) {
+/** The heading gets the id `<section>-title`, for `aria-labelledby`. */
+export function SectionHeading({ section, title }: SectionHeadingProps) {
   return (
     <>
-      <p className={styles.label}>{label}</p>
-      <h2 id={id}>{title}</h2>
+      <p className={styles.label}>{sectionLabel(section)}</p>
+      <h2 id={`${section}-title`}>{title}</h2>
     </>
   );
 }
