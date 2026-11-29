@@ -20,7 +20,7 @@ export function About() {
           </div>
           <div className={styles.body}>
             <div data-reveal>
-              <SectionHeading id="about-title" label="01 / About" title="About me" />
+              <SectionHeading section="about" title="About me" />
             </div>
             <div className={styles.text} data-reveal>
               <p>
