@@ -89,3 +89,26 @@ test('the ScrollStudio card opens the case study', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('ScrollStudio');
   await page.waitForLoadState('networkidle');
 });
+
+test.describe('package prices', () => {
+  test.use({ timezoneId: 'Europe/London' });
+
+  test('the currency toggle switches the prices and remembers it', async ({ page }) => {
+    const card = page.locator('#work-with-me').getByRole('article').first();
+
+    await page.goto(routes.home);
+    await page.waitForLoadState('networkidle');
+    await expect(card).toContainText('Starting from USD 150');
+
+    await page.getByRole('radio', { name: 'PKR' }).check();
+    await expect(card).toContainText('Starting from PKR 42,000');
+
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('radio', { name: 'PKR' })).toBeChecked();
+    await expect(card).toContainText('Starting from PKR 42,000');
+
+    await page.getByRole('radio', { name: 'USD' }).check();
+    await expect(card).toContainText('Starting from USD 150');
+  });
+});
