@@ -21,6 +21,9 @@
 }
 
 .email a {
+  display: inline-block;
+  /* A comfortable target even at the smallest text size. */
+  padding: 0.25rem 0;
   text-decoration-color: #f0a04b;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;

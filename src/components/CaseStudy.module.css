@@ -80,6 +80,8 @@
 }
 
 .text a {
+  display: inline-block;
+  padding: 0.25rem 0;
   color: #f0a04b;
 }
 

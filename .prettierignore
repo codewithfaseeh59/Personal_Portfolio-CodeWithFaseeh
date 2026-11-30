@@ -1,4 +1,6 @@
 .next
+test-results
+playwright-report
 package-lock.json
 next-env.d.ts
 LICENSE
@@ -8,6 +10,3 @@ index.html
 css
 js
 assets
-
-# Replaced during the documentation step.
-README.md

@@ -72,6 +72,13 @@
   outline-offset: -2px;
 }
 
+/* The narrowest phones: tighter links so all four fit. */
+@media (max-width: 359px) {
+  .link {
+    padding: 0 0.5rem;
+  }
+}
+
 @media (min-width: 768px) {
   .inner {
     flex-wrap: nowrap;
