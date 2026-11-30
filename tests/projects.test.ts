@@ -12,6 +12,12 @@ describe('featured projects', () => {
     ]);
   });
 
+  it('gives every project its own slug', () => {
+    const slugs = featuredProjects.map((project) => project.slug);
+
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
   it('badges the template demo and the concept project', () => {
     const badges = Object.fromEntries(
       featuredProjects.map((project) => [project.slug, project.badge]),

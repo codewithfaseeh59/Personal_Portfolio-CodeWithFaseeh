@@ -10,6 +10,8 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     'next-env.d.ts',
+    'test-results/**',
+    'playwright-report/**',
     // Old static site, removed during the final cleanup.
     'js/**',
     'css/**',
