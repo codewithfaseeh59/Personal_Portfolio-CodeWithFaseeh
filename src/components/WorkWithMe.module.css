@@ -1,0 +1,106 @@
+.packages,
+.steps,
+.faqs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packages {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.notes {
+  margin-top: 1.5rem;
+  color: #bdb9b1;
+}
+
+.notes p {
+  margin: 0 0 0.25rem;
+}
+
+.notes a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: #f0a04b;
+}
+
+.block {
+  margin-top: 4rem;
+}
+
+.heading {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1.5rem;
+  counter-reset: step;
+}
+
+.step {
+  padding-top: 1rem;
+  border-top: 1px solid rgb(240 160 75 / 45%);
+  counter-increment: step;
+}
+
+/* The list already gives screen readers the position, so the number is silent. */
+.step::before {
+  content: counter(step, decimal-leading-zero) / '';
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #f0a04b;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.faq {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #26262a;
+}
+
+.faq:first-child {
+  border-top: 1px solid #26262a;
+}
+
+.question {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.answer {
+  margin: 0;
+  color: #bdb9b1;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+    gap: 2rem;
+  }
+
+  .question {
+    margin: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .packages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

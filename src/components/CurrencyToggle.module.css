@@ -1,0 +1,66 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+/* Floating the legend lets it sit in the same row as the options. */
+.legend {
+  float: left;
+  padding: 0;
+  color: #bdb9b1;
+  font-size: 0.875rem;
+}
+
+.options {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid #2e2e33;
+  border-radius: 999px;
+  background: #121214;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  min-height: 2.5rem;
+  border-radius: 999px;
+  color: #bdb9b1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.option:hover {
+  color: #f2efe9;
+}
+
+.option:has(:checked) {
+  background: #f0a04b;
+  color: #0b0b0c;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid #f0a04b;
+  outline-offset: 3px;
+}
+
+/* Invisible, but it still covers the option and takes focus and clicks. */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}

@@ -82,6 +82,9 @@ Content lives in `src/data/`. The components pick up new entries on their own.
    its width, height and alt text.
 3. Update the matching test in `tests/`, which lists the expected entries.
 
+The packages, process steps and questions in "Work with me" are in
+`src/data/offer.ts`.
+
 ## License
 
 [MIT](LICENSE)
