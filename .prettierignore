@@ -4,9 +4,3 @@ playwright-report
 package-lock.json
 next-env.d.ts
 LICENSE
-
-# Old static site, removed during the final cleanup.
-index.html
-css
-js
-assets

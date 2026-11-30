@@ -19,7 +19,7 @@ a CDN.
 
 ## Run it
 
-You need Node.js 22.12 or newer.
+You need Node.js 22, version 22.12 or newer.
 
 ```bash
 npm install
@@ -65,9 +65,6 @@ public/        Images and the CV
 tests/         Vitest unit tests
 e2e/           Playwright smoke test
 ```
-
-The files of the earlier static site (`index.html`, `css/`, `js/`, `assets/` and
-`favicon.ico`) are still in the repository, and `vercel.json` still deploys them.
 
 ## Add a project
 
