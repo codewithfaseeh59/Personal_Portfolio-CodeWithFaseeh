@@ -8,6 +8,7 @@ describe('navigation data', () => {
       'work',
       'experiments',
       'about',
+      'work-with-me',
       'contact',
     ]);
   });
