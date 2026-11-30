@@ -1,4 +1,5 @@
 import { faqs, packages, priceNote, processSteps, revisionsNote } from '@/data/offer';
+import { sectionLabel } from '@/lib/sections';
 import { faqSchema } from '@/lib/structuredData';
 import { Animate } from './Animate';
 import { CurrencyToggle } from './CurrencyToggle';
@@ -9,7 +10,7 @@ import styles from './WorkWithMe.module.css';
 
 export function WorkWithMe() {
   return (
-    <Section id="work-with-me" label="Services" title="Work with me">
+    <Section id="work-with-me" label={sectionLabel('work-with-me')} title="Work with me">
       <h3 className="visually-hidden">Packages</h3>
       <Animate effect="reveal">
         <div data-reveal>

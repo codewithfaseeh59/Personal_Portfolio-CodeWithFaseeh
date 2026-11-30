@@ -57,11 +57,31 @@ for (const path of [routes.home, routes.scrollStudio]) {
       await expect(page.locator('h1')).toBeVisible();
     });
 
+    test('the main nav lists the sections in page order', async ({ page }) => {
+      await expect(
+        page.getByRole('navigation', { name: 'Main' }).getByRole('link'),
+      ).toHaveText(['Work', 'Experiments', 'About', 'Services', 'Contact']);
+    });
+
     for (const { id, label } of navLinks) {
       test(`the ${label} link scrolls to its section`, async ({ page }) => {
         const nav = page.getByRole('navigation', { name: 'Main' });
         await nav.getByRole('link', { name: label }).click();
         await expectScrolledTo(page, id);
+        // The heading is clear of the sticky header.
+        await expect
+          .poll(() =>
+            page.evaluate((sectionId) => {
+              const heading = document.getElementById(`${sectionId}-title`)!;
+              const header = document.querySelector('header')!;
+
+              return (
+                heading.getBoundingClientRect().top -
+                header.getBoundingClientRect().bottom
+              );
+            }, id),
+          )
+          .toBeGreaterThan(0);
       });
     }
 
